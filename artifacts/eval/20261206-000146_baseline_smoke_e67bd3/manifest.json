@@ -1,0 +1,34 @@
+{
+ "run_id": "20261206-000146_baseline_smoke_e67bd3",
+ "tag": "smoke",
+ "started_at": "2026-12-06T00:01:46+04:00",
+ "config": "baseline",
+ "config_version": "baseline@dc977e34c89b",
+ "prompt_version": "system_v1",
+ "tools_version": "tools-v1-a2a48dc9",
+ "index_version": "idx-f845f7e77f",
+ "git_sha": "bc7cb1af0922-dirty",
+ "llm": {
+  "model": "openai/gpt-4.1-mini",
+  "base_url": "https://openrouter.ai/api/v1",
+  "reachable": true,
+  "status": 200,
+  "key_present": true,
+  "key_valid": true,
+  "rate_limit": {
+   "requests": -1,
+   "interval": "10s",
+   "note": "This field is deprecated and safe to ignore."
+  },
+  "limit_remaining": 2.2991884000000002,
+  "latency_ms": 342.2
+ },
+ "attempts": 1,
+ "case_files": {
+  "data/cases_smoke.jsonl": "049239e2f0b0"
+ },
+ "n_cases": 10,
+ "config_yaml": "# baseline — зафиксированная версия агента. Любая правка этого файла или подсказки меняет config_version.\nname: baseline\ndescription: \"Поиск только по решению модели (инструмент search_knowledge), dense-поиск MiniLM.\"\nllm:\n  base_url: https://openrouter.ai/api/v1\n  model: openai/gpt-4.1-mini\n  api_key_env: OPENROUTER_API_KEY\n  temperature: 0.2\n  top_p: 1.0\n  seed: 7                     # передаётся провайдеру; детерминизм не гарантирован (best effort у OpenAI)\n  max_output_tokens: 600\n  connect_timeout_s: 5\n  first_chunk_timeout_s: 25   # таймаут чтения потока (до первого и между фрагментами)\n  call_timeout_s: 45\n  max_retries: 2\n  backoff_base_s: 0.5\n  max_concurrency: 4          # глобальный предел одновременных вызовов LLM в процессе\n  queue_timeout_s: 30\n  extra_body:\n    usage: {include: true}    # OpenRouter возвращает usage.cost в последнем фрагменте потока\n    provider: {order: [\"openai\"], allow_fallbacks: false}   # не смешивать провайдеров между прогонами\npricing:                      # для оценки, если провайдер не вернул usage.cost\n  input_per_mtok: 0.40\n  output_per_mtok: 1.60\n  currency: USD\n  source: \"openrouter.ai/api/v1/models, снимок configs/pricing_openrouter_snapshot.json (2026-12-03)\"\nprompt:\n  file: prompts/system_v1.md\n  version: system_v1\nretrieval:\n  mode: dense\n  top_k: 4\n  pre_retrieval: false\n  min_score: 0.0\n  embed_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2\n  chunk_max_chars: 600\n  chunk_overlap_sentences: 1\nmemory:\n  top_k: 4\n  min_score: 0.15\nbudgets:\n  max_llm_calls: 5\n  max_tool_calls: 6\n  max_identical_tool_calls: 1\n  max_input_tokens: 6000\n  request_deadline_s: 60\n  max_cost_usd: 0.02\n  history_max_messages: 12\n  tool_result_max_chars: 6000\n",
+ "randomness": "temperature/top_p/seed из config_yaml; seed у провайдера best-effort, повторы различаются",
+ "finished_at": "2026-12-06T00:02:17+04:00"
+}

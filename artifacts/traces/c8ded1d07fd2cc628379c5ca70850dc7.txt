@@ -1,0 +1,10 @@
++    0.0ms  2541.2ms [nimbus-agent] POST /v1/chat 
+  +    0.6ms     0.4ms [nimbus-agent] fastapi.dependencies 
+  +    1.1ms     3.1ms [nimbus-agent] fastapi.endpoint 
+    +    4.3ms  2546.2ms [nimbus-agent] agent.request {'config.version': 'baseline@dc977e34c89b', 'fault.injected': '', 'request.state': 'cancelled', 'request.stop_reason': 'client_disconnected_or_cancelled'}
+      +    4.3ms     0.9ms [nimbus-agent] history.load 
+      +    5.3ms    18.0ms [nimbus-agent] memory.retrieve {'memory.accepted': 0, 'memory.rejected_stale': 0}
+      +   25.7ms  1533.3ms [nimbus-agent] llm.call {'gen_ai.usage.input_tokens': 1385, 'gen_ai.usage.output_tokens': 32, 'llm.cost_usd': 0.0006052, 'llm.finish_reason': 'tool_calls', 'llm.first_chunk_ms': 1168.8706770000863, 'llm.first_text_ms': -1, 'llm.retries': 0, 'llm.step': 1} events=['event=llm.attempt, attempt=1, error=, http_status=200, status=ok']
+      + 1559.2ms    23.4ms [nimbus-agent] tool.search_knowledge {'tool.status': 'ok'}
+      + 1586.9ms   959.9ms [nimbus-agent] llm.call {'llm.step': 2} events=['event=llm.attempt, attempt=1, error=cancelled_after_10_chars, http_status=0, status=cancelled']
+      + 2547.2ms     3.2ms [nimbus-agent] request.commit 

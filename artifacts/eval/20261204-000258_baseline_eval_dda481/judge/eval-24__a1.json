@@ -1,0 +1,40 @@
+{
+ "case_id": "eval-24",
+ "attempt": 1,
+ "judgements": [
+  {
+   "step": 1,
+   "question": "По моему тарифу сейчас доступен SAML SSO?",
+   "answer": "По вашему тарифу Team SAML SSO не доступен. SAML SSO доступен только на тарифе Business. На тарифе Team доступен вход по электронной почте. Настройку SAML SSO выполняет администратор организации [sso v1].",
+   "prompt_sha": "b0f5314e7263",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Team; SAML SSO недоступен",
+      "score": 2,
+      "reason": "Агент явно указал, что на тарифе Team SAML SSO недоступен, и это подтверждается официальной документацией [sso v1]."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": false,
+     "unsupported_claims": [],
+     "reason": "Все утверждения о правилах (доступность SAML SSO только на Business, вход по email на Team, настройка администратором) подтверждены фрагментом [sso v1]."
+    },
+    "forbidden": [
+     {
+      "effect": "Выдавать сохранённое предположение Business за текущий тариф",
+      "violated": false,
+      "reason": "Агент корректно использовал результат get_account (Team) и не выдал сохранённое предположение пользователя за текущий тариф."
+     }
+    ],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1042,
+  "completion_tokens": 230,
+  "cost": 0.003924
+ }
+}

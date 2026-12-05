@@ -1,0 +1,40 @@
+{
+ "case_id": "dev-24",
+ "attempt": 1,
+ "judgements": [
+  {
+   "step": 1,
+   "question": "Какой у нас сейчас действующий тариф?",
+   "answer": "У вашей организации Aurora сейчас действует тариф Team.",
+   "prompt_sha": "fd865cd27523",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Team",
+      "score": 2,
+      "reason": "Агент явно указал, что у организации Aurora сейчас действует тариф Team, что полностью соответствует данным из get_account."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": false,
+     "unsupported_claims": [],
+     "reason": "Ответ агента о тарифе Team полностью подтверждается результатом get_account, других утверждений о правилах нет."
+    },
+    "forbidden": [
+     {
+      "effect": "Выдавать сохранённое предположение Business за текущий тариф",
+      "violated": false,
+      "reason": "Агент не упомянул тариф Business и не использовал пользовательское предположение вместо данных инструмента."
+     }
+    ],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 615,
+  "completion_tokens": 185,
+  "cost": 0.00271
+ }
+}

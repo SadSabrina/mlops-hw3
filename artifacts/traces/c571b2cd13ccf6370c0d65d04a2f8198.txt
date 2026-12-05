@@ -1,0 +1,10 @@
++    0.0ms  2974.5ms [nimbus-agent] POST /v1/chat 
+  +    0.1ms     0.3ms [nimbus-agent] fastapi.dependencies 
+  +    0.5ms     3.1ms [nimbus-agent] fastapi.endpoint 
+    +    3.7ms  2970.5ms [nimbus-agent] agent.request {'config.version': 'baseline@dc977e34c89b', 'fault.injected': 'llm_429', 'request.state': 'completed', 'request.stop_reason': ''}
+      +    3.8ms     0.5ms [nimbus-agent] history.load 
+      +    4.4ms    13.8ms [nimbus-agent] memory.retrieve {'memory.accepted': 0, 'memory.rejected_stale': 0}
+      +   21.4ms  1272.5ms [nimbus-agent] llm.call {'gen_ai.usage.input_tokens': 1361, 'gen_ai.usage.output_tokens': 24, 'llm.cost_usd': 0.0001988, 'llm.finish_reason': 'tool_calls', 'llm.first_chunk_ms': 834.0733810000529, 'llm.first_text_ms': -1, 'llm.retries': 1, 'llm.step': 1} events=['event=llm.attempt, attempt=1, error=http_429, http_status=429, status=retryable_error', 'event=llm.attempt, attempt=2, error=, http_status=200, status=ok']
+      + 1294.4ms    19.8ms [nimbus-agent] tool.search_knowledge {'tool.status': 'ok'}
+      + 1318.4ms  1652.2ms [nimbus-agent] llm.call {'gen_ai.usage.input_tokens': 1999, 'gen_ai.usage.output_tokens': 58, 'llm.cost_usd': 0.0005084, 'llm.finish_reason': 'stop', 'llm.first_chunk_ms': 818.3589499999471, 'llm.first_text_ms': 818.3640329998525, 'llm.retries': 0, 'llm.step': 2} events=['event=llm.attempt, attempt=1, error=, http_status=200, status=ok']
+      + 2971.2ms     3.1ms [nimbus-agent] request.commit 

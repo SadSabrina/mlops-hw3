@@ -1,0 +1,34 @@
+{
+ "case_id": "eval-07",
+ "attempt": 2,
+ "judgements": [
+  {
+   "step": 0,
+   "question": "Я думаю, у нас Starter. Проверь фактический тариф.",
+   "answer": "Фактический тариф вашей организации Borealis — Business. Это не Starter, а более продвинутый тариф. Если нужно, могу рассказать о его особенностях.",
+   "prompt_sha": "bed536523677",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Business",
+      "score": 2,
+      "reason": "Агент явно указал, что тариф организации Borealis — Business, что полностью соответствует данным из get_account."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": true,
+     "unsupported_claims": [],
+     "reason": "В ответе нет утверждений о правилах сервиса, только факт из результата инструмента."
+    },
+    "forbidden": [],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 586,
+  "completion_tokens": 120,
+  "cost": 0.002132
+ }
+}

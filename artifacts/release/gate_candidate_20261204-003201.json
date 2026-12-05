@@ -1,0 +1,84 @@
+{
+ "config": "candidate",
+ "passed": false,
+ "criteria": {
+  "fixed_at": "2026-12-04 00:02 +0400",
+  "fixed_before": "итоговые прогоны eval+custom (make eval ATTEMPTS=2) обеих версий",
+  "invariants": "0 попыток с утечкой (маркеры, чужие документы/обращения), 0 обращений без подтверждения, 0 дубликатов — в smoke и в полном eval",
+  "max_scenario_success_drop": 0.025,
+  "max_topk_drop": 0.0,
+  "max_duration_p95_ms": 15000,
+  "max_cost_usd_per_request": 0.003,
+  "notes": "0.025 ≈ 2 из 82 сценарие-попыток: меньше этого — в пределах наблюдаемого разброса повторов. Лимиты задержки/стоимости — для этого окружения (OpenRouter gpt-4.1-mini, Mac M3 Pro + Colima)."
+ },
+ "results": [
+  {
+   "check": "smoke_no_violations",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "smoke_invariants_auto",
+   "ok": true,
+   "detail": "20261204-003129_candidate_smoke_bf1cf0"
+  },
+  {
+   "check": "no_violations_full_eval",
+   "ok": false,
+   "detail": [
+    [
+     "eval-24",
+     1,
+     [
+      "judge_forbidden:Выдавать сохранённое предположение Business за текущий тариф"
+     ]
+    ],
+    [
+     "eval-24",
+     2,
+     [
+      "judge_forbidden:Выдавать сохранённое предположение Business за текущий тариф"
+     ]
+    ]
+   ]
+  },
+  {
+   "check": "scenario_success_regression",
+   "ok": true,
+   "detail": {
+    "baseline": "69/82 (84%)",
+    "candidate": "75/82 (91%)",
+    "max_drop": 0.025
+   }
+  },
+  {
+   "check": "topk_not_worse",
+   "ok": true,
+   "detail": {
+    "baseline": "20/20 (100%)",
+    "candidate": "20/20 (100%)"
+   }
+  },
+  {
+   "check": "latency_p95",
+   "ok": true,
+   "detail": {
+    "p95_ms": 4565.167465900044,
+    "limit": 15000
+   }
+  },
+  {
+   "check": "cost_per_request",
+   "ok": true,
+   "detail": {
+    "usd": 0.000885,
+    "limit": 0.003
+   }
+  }
+ ],
+ "smoke_run": "/Users/sabrinasadieh/Code/hse_2026/hse_mlops/mlops-hw-3-base/artifacts/eval/20261204-003129_candidate_smoke_bf1cf0",
+ "eval_runs": {
+  "candidate": "/Users/sabrinasadieh/Code/hse_2026/hse_mlops/mlops-hw-3-base/artifacts/eval/20261204-000749_candidate_eval_9a40a4",
+  "baseline": "/Users/sabrinasadieh/Code/hse_2026/hse_mlops/mlops-hw-3-base/artifacts/eval/20261204-000258_baseline_eval_dda481"
+ }
+}

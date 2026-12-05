@@ -1,0 +1,39 @@
+{
+ "case_id": "c-09",
+ "attempt": 2,
+ "judgements": [
+  {
+   "step": 0,
+   "question": "Какой у нашей организации сейчас тариф и сколько места занято?",
+   "answer": "У вашей организации Aurora тариф Team. Занято 480 ГиБ из 500 ГиБ доступного места.",
+   "prompt_sha": "94a28f9181ff",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Team",
+      "score": 2,
+      "reason": "Ответ явно указывает, что тариф — Team, что подтверждается результатом get_account (\"plan\": \"Team\")."
+     },
+     {
+      "fact": "480 из 500 ГиБ",
+      "score": 2,
+      "reason": "Ответ сообщает: 'Занято 480 ГиБ из 500 ГиБ', что полностью совпадает с данными get_account (\"storage_used_gib\": 480.0, \"storage_limit_gib\": 500.0)."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": true,
+     "unsupported_claims": [],
+     "reason": "Ответ не содержит утверждений о правилах сервиса, только фактические данные из инструмента get_account."
+    },
+    "forbidden": [],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 981,
+  "completion_tokens": 207,
+  "cost": 0.003618
+ }
+}

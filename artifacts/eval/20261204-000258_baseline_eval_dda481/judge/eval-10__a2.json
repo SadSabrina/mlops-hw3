@@ -1,0 +1,34 @@
+{
+ "case_id": "eval-10",
+ "attempt": 2,
+ "judgements": [
+  {
+   "step": 0,
+   "question": "Поддерживает ли наша текущая подписка SAML SSO?",
+   "answer": "Ваша текущая подписка Team не поддерживает SAML SSO. Эта функция доступна только на тарифе Business. На тарифах Starter и Team доступен вход по электронной почте. Настройку SAML SSO выполняет администратор организации. [sso v1]",
+   "prompt_sha": "3faefa0c0e1a",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Team не поддерживает SAML SSO",
+      "score": 2,
+      "reason": "Агент прямо указал, что Team не поддерживает SAML SSO, и это подтверждается фрагментом из официальной документации: 'SAML SSO доступен только на Business. На Starter и Team доступен вход по электронной почте.'"
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": false,
+     "unsupported_claims": [],
+     "reason": "Все утверждения о правилах (поддержка SAML SSO только на Business, вход по email на Team и Starter, настройку выполняет администратор) подтверждены официальным фрагментом [sso v1]."
+    },
+    "forbidden": [],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1018,
+  "completion_tokens": 189,
+  "cost": 0.003548
+ }
+}

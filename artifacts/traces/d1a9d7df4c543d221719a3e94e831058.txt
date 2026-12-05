@@ -1,0 +1,19 @@
++    0.0ms  4401.6ms [nimbus-agent] POST /v1/chat 
+  +    0.2ms     0.3ms [nimbus-agent] fastapi.dependencies 
+  +    0.5ms     2.0ms [nimbus-agent] fastapi.endpoint 
+    +    2.9ms  4398.3ms [nimbus-agent] agent.request {'config.version': 'baseline@dc977e34c89b', 'fault.injected': '', 'request.state': 'completed', 'request.stop_reason': ''}
+      +    2.9ms     0.5ms [nimbus-agent] history.load 
+      +    3.5ms    16.9ms [nimbus-agent] memory.retrieve {'memory.accepted': 0, 'memory.rejected_stale': 0}
+      +   23.6ms  1338.9ms [nimbus-agent] llm.call {'gen_ai.usage.input_tokens': 1374, 'gen_ai.usage.output_tokens': 40, 'llm.cost_usd': 0.0002296, 'llm.finish_reason': 'tool_calls', 'llm.first_chunk_ms': 1225.045664999925, 'llm.first_text_ms': -1, 'llm.retries': 0, 'llm.step': 1} events=['event=llm.attempt, attempt=1, error=, http_status=200, status=ok']
+      + 1363.0ms     7.3ms [nimbus-agent] tool.get_account {'tool.status': 'ok'}
+        + 1366.4ms     2.7ms [nimbus-domain] GET /v1/account {'http.status_code': 200}
+          + 1368.4ms     0.1ms [nimbus-domain] GET /v1/account http send {'http.status_code': 200}
+          + 1369.0ms     0.0ms [nimbus-domain] GET /v1/account http send 
+      + 1372.4ms     0.1ms [nimbus-agent] tool.get_account {'tool.status': 'limit'}
+      + 1376.9ms  1073.5ms [nimbus-agent] llm.call {'gen_ai.usage.input_tokens': 1494, 'gen_ai.usage.output_tokens': 21, 'llm.cost_usd': 0.0002472, 'llm.finish_reason': 'tool_calls', 'llm.first_chunk_ms': 876.9821470000352, 'llm.first_text_ms': -1, 'llm.retries': 0, 'llm.step': 2} events=['event=llm.attempt, attempt=1, error=, http_status=200, status=ok']
+      + 2450.6ms     3.6ms [nimbus-agent] tool.get_service_status {'tool.status': 'ok'}
+        + 2452.2ms     1.3ms [nimbus-domain] GET /v1/services/{service_id}/status {'http.status_code': 200}
+          + 2453.1ms     0.0ms [nimbus-domain] GET /v1/services/{service_id}/status http send {'http.status_code': 200}
+          + 2453.4ms     0.0ms [nimbus-domain] GET /v1/services/{service_id}/status http send 
+      + 2457.6ms  1939.5ms [nimbus-agent] llm.call {'gen_ai.usage.input_tokens': 1560, 'gen_ai.usage.output_tokens': 86, 'llm.cost_usd': 0.0003392, 'llm.finish_reason': 'stop', 'llm.first_chunk_ms': 757.3503190001247, 'llm.first_text_ms': 757.3541100000512, 'llm.retries': 0, 'llm.step': 3} events=['event=llm.attempt, attempt=1, error=, http_status=200, status=ok']
+      + 4397.8ms     3.3ms [nimbus-agent] request.commit 

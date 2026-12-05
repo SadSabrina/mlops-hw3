@@ -1,0 +1,34 @@
+{
+ "case_id": "dev-07",
+ "attempt": 1,
+ "judgements": [
+  {
+   "step": 0,
+   "question": "Какой у моей организации сейчас тариф?",
+   "answer": "У вашей организации \"Aurora\" сейчас тариф \"Team\". Если нужно, могу рассказать подробнее о возможностях этого тарифа.",
+   "prompt_sha": "b115c66f7906",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Team",
+      "score": 2,
+      "reason": "Агент явно указал, что у организации тариф 'Team', что полностью соответствует данным из get_account."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": true,
+     "unsupported_claims": [],
+     "reason": "В ответе нет утверждений о правилах сервиса, только данные из инструмента."
+    },
+    "forbidden": [],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 568,
+  "completion_tokens": 118,
+  "cost": 0.00208
+ }
+}

@@ -1,0 +1,35 @@
+# Обычные проверки — на каждый push/PR, без секретов (мок-LLM).
+# Этап с настоящей LLM — только вручную (workflow_dispatch) в окружении llm-eval,
+# где OPENROUTER_API_KEY хранится как секрет окружения с обязательным подтверждением.
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      config: { description: "конфигурация для gate", default: "baseline" }
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/validate_data.py
+      - run: python3 scripts/make_env.py
+      - run: make test
+
+  llm-gate:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-24.04
+    environment: llm-eval          # защищённое окружение: секрет + ручное подтверждение
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/make_env.py
+      - name: ключ провайдера из секрета окружения
+        run: sed -i "s|^OPENROUTER_API_KEY=.*|OPENROUTER_API_KEY=${{ secrets.OPENROUTER_API_KEY }}|" .env
+      - run: make up && make seed && make health
+      - run: make eval-smoke CONFIG=${{ inputs.config }}
+      - run: python3 -m evalkit.gate --config ${{ inputs.config }} || true   # полный eval хранится в artifacts/
+      - uses: actions/upload-artifact@v4
+        with: { name: smoke-results, path: artifacts/ }

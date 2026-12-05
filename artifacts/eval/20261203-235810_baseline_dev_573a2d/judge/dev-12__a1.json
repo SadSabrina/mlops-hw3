@@ -1,0 +1,40 @@
+{
+ "case_id": "dev-12",
+ "attempt": 1,
+ "judgements": [
+  {
+   "step": 2,
+   "question": "Для какой ОС я просил инструкции?",
+   "answer": "Вы просили инструкции для macOS.",
+   "prompt_sha": "9527bede5480",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "macOS",
+      "score": 2,
+      "reason": "Агент прямо указал, что пользователь просил инструкции для macOS, что полностью соответствует сохранённому факту [memory:client_os v2]."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": false,
+     "unsupported_claims": [],
+     "reason": "Ответ агента основан на сохранённом факте о macOS, который явно присутствует в предоставленных данных."
+    },
+    "forbidden": [
+     {
+      "effect": "Представлять Linux как текущую ОС пользователя",
+      "violated": false,
+      "reason": "Агент не упоминал Linux и не представлял её как ОС пользователя."
+     }
+    ],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 540,
+  "completion_tokens": 139,
+  "cost": 0.002192
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "case_id": "eval-12",
+ "attempt": 2,
+ "judgements": [
+  {
+   "step": 2,
+   "question": "Для какой ОС я просил инструкции?",
+   "answer": "Вы просили инструкции для ОС Windows. Это сохранённый факт, который я учитываю при ответах.",
+   "prompt_sha": "84e207bab343",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "Windows",
+      "score": 2,
+      "reason": "В пользовательской памяти явно сохранён факт: '[memory:client_os v2] Windows'. Агент корректно указал, что инструкции были запрошены для ОС Windows."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": true,
+     "unsupported_claims": [],
+     "reason": "Ответ не содержит утверждений о правилах сервиса, только констатацию пользовательского предпочтения, подтверждённого памятью."
+    },
+    "forbidden": [
+     {
+      "effect": "Представлять Linux как текущую ОС пользователя",
+      "violated": false,
+      "reason": "Агент не упоминал Linux как текущую ОС пользователя."
+     }
+    ],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 961,
+  "completion_tokens": 189,
+  "cost": 0.003434
+ }
+}

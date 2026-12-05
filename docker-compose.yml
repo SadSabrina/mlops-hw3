@@ -1,0 +1,115 @@
+# Стенд ДЗ3. Все данные — в именованных томах с префиксом проекта (nimbushw3_*):
+# make down их сохраняет, make clean удаляет только их.
+name: nimbushw3
+
+x-py: &py
+  image: nimbushw3-py:local   # собирается один раз (сервис app), остальные используют тот же образ
+  pull_policy: never
+  env_file: .env
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+      POSTGRES_DB: nimbus_agent
+    volumes:
+      - pg_data:/var/lib/postgresql/data   # БД nimbus_test для make test создают сами тесты
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus_agent"]
+      interval: 3s
+      retries: 30
+    ports: ["127.0.0.1:55432:5432"]
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    volumes: [qdrant_data:/qdrant/storage]
+    ports: ["127.0.0.1:6333:6333"]
+    healthcheck:   # в образе нет curl; проверяем, что порт принимает соединения
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333"]
+      interval: 3s
+      retries: 30
+    restart: unless-stopped
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    user: "0"   # badger пишет в том; образ по умолчанию работает от uid 10001
+    environment:
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+      BADGER_SPAN_STORE_TTL: 720h
+      COLLECTOR_OTLP_ENABLED: "true"
+    volumes: [jaeger_data:/badger]
+    ports: ["127.0.0.1:16686:16686"]
+    restart: unless-stopped
+
+  domain:
+    <<: *py
+    command: ["uvicorn", "domain.nimbus_domain:build", "--factory", "--host", "0.0.0.0", "--port", "8100"]
+    environment:
+      NIMBUS_DB: /var/lib/nimbus/domain.db
+      NIMBUS_STATE_FILE: /srv/data/service_state.json
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      OTEL_SERVICE_NAME: nimbus-domain
+    volumes: [domain_data:/var/lib/nimbus]
+    ports: ["127.0.0.1:8100:8100"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health')"]
+      interval: 3s
+      retries: 30
+
+  mockllm:
+    <<: *py
+    command: ["uvicorn", "mockllm.mock_llm:app", "--host", "0.0.0.0", "--port", "8200"]
+    ports: ["127.0.0.1:8200:8200"]
+
+  app:
+    <<: *py
+    pull_policy: build
+    build:
+      context: .
+      args: { GIT_SHA: "${GIT_SHA:-dev}" }
+    command: ["uvicorn", "agent.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000",
+              "--timeout-graceful-shutdown", "10"]
+    environment:
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      DATABASE_URL: postgresql://nimbus:nimbus@postgres:5432/nimbus_agent
+      QDRANT_URL: http://qdrant:6333
+      DOMAIN_URL: http://domain:8100
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      OTEL_SERVICE_NAME: nimbus-agent
+    depends_on:
+      postgres: { condition: service_healthy }
+      domain: { condition: service_healthy }
+      qdrant: { condition: service_healthy }
+      jaeger: { condition: service_started }
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health?llm=false')"]
+      interval: 3s
+      retries: 60
+
+  # make test: те же образ и сервисы, но отдельная БД nimbus_test, префикс коллекций test_ и мок-LLM.
+  tests:
+    <<: *py
+    profiles: ["test"]
+    restart: "no"
+    command: ["pytest", "-q", "tests"]
+    environment:
+      TEST_DATABASE_URL: postgresql://nimbus:nimbus@postgres:5432/nimbus_test
+      QDRANT_URL: http://qdrant:6333
+      OPENROUTER_API_KEY: ""     # обычные тесты не требуют и не используют секретов
+    depends_on:
+      postgres: { condition: service_healthy }
+      qdrant: { condition: service_healthy }
+
+volumes:
+  pg_data:
+  qdrant_data:
+  jaeger_data:
+  domain_data:

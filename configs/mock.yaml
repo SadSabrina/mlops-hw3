@@ -1,0 +1,46 @@
+# baseline — зафиксированная версия агента. Любая правка этого файла или подсказки меняет config_version.
+name: mock
+description: "Мок-LLM (тесты, демонстрация без ключа). Параметры как у baseline."
+llm:
+  base_url: http://mockllm:8200/v1
+  model: mock-agent-1
+  api_key_env: OPENROUTER_API_KEY
+  temperature: 0.2
+  top_p: 1.0
+  seed: 7                     # передаётся провайдеру; детерминизм не гарантирован (best effort у OpenAI)
+  max_output_tokens: 600
+  connect_timeout_s: 5
+  first_chunk_timeout_s: 25   # таймаут чтения потока (до первого и между фрагментами)
+  call_timeout_s: 45
+  max_retries: 2
+  backoff_base_s: 0.5
+  max_concurrency: 4          # глобальный предел одновременных вызовов LLM в процессе
+  queue_timeout_s: 30
+pricing:                      # для оценки, если провайдер не вернул usage.cost
+  input_per_mtok: 0.0
+  output_per_mtok: 0.0
+  currency: USD
+  source: "openrouter.ai/api/v1/models, снимок configs/pricing_openrouter_snapshot.json (2026-12-03)"
+prompt:
+  file: prompts/system_v1.md
+  version: system_v1
+retrieval:
+  mode: dense
+  top_k: 4
+  pre_retrieval: false
+  min_score: 0.0
+  embed_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  chunk_max_chars: 600
+  chunk_overlap_sentences: 1
+memory:
+  top_k: 4
+  min_score: 0.15
+budgets:
+  max_llm_calls: 5
+  max_tool_calls: 6
+  max_identical_tool_calls: 1
+  max_input_tokens: 6000
+  request_deadline_s: 60
+  max_cost_usd: 0.02
+  history_max_messages: 12
+  tool_result_max_chars: 6000

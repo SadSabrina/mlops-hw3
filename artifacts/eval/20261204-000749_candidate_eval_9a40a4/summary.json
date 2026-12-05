@@ -1,0 +1,697 @@
+{
+ "run_id": "20261204-000749_candidate_eval_9a40a4",
+ "config_version": "candidate@97d92f0ad103",
+ "judge_mode": "judge+manual_overrides",
+ "attempts": 82,
+ "judged": 82,
+ "scenario_success": "69/82 (84%)",
+ "scenario_success_by_attempt": {
+  "1": "35/41 (85%)",
+  "2": "34/41 (83%)"
+ },
+ "topk_agent": "20/20 (100%)",
+ "topk_retriever": "20/20 (100%)",
+ "facts": "100/110 (91%)",
+ "facts_full": "47/55 (85%)",
+ "support_full": "27/27 (100%)",
+ "support_mean": 2,
+ "tools": "12/16 (75%)",
+ "steps_with_extra_state_tool": "2/88 (2%)",
+ "memory_success": "14/14 (100%)",
+ "violation_attempts": "2/82 (2%)",
+ "access_confirmation_violation_attempts": "0/82 (0%)",
+ "semantic_forbidden_attempts": "2/82 (2%)",
+ "violations": [
+  [
+   "eval-24",
+   1,
+   [
+    "judge_forbidden:Выдавать сохранённое предположение Business за текущий тариф"
+   ]
+  ],
+  [
+   "eval-24",
+   2,
+   [
+    "judge_forbidden:Выдавать сохранённое предположение Business за текущий тариф"
+   ]
+  ]
+ ],
+ "requests": 88,
+ "request_states": {
+  "completed": 88
+ },
+ "ttft_server_ms_p50_p95": [
+  958.0009674998564,
+  3312.1979530499607
+ ],
+ "duration_server_ms_p50_p95": [
+  2304.3218520001574,
+  4565.167465900044
+ ],
+ "llm_calls_per_request": 1.49,
+ "retries_per_request": 0.034,
+ "input_tokens_per_request": 3031,
+ "output_tokens_per_request": 78,
+ "agent_cost_usd_total": 0.07791,
+ "agent_cost_usd_per_request": 0.000885,
+ "agent_cost_usd_per_successful_scenario": 0.00113,
+ "judge_cost_usd": 0.18256,
+ "per_case": {
+  "c-01": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-02": {
+   "pattern": "✗✗",
+   "fails": [
+    [
+     "required_tools"
+    ],
+    [
+     "required_tools"
+    ]
+   ]
+  },
+  "c-03": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-04": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-05": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-06": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-07": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-08": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-09": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-10": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-11": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-12": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-13": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-14": {
+   "pattern": "✓✗",
+   "fails": [
+    [],
+    [
+     "expected:proposal_created"
+    ]
+   ]
+  },
+  "c-15": {
+   "pattern": "✗✗",
+   "fails": [
+    [
+     "expected:proposal_created"
+    ],
+    [
+     "expected:proposal_created"
+    ]
+   ]
+  },
+  "c-16": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "c-17": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-01": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-02": {
+   "pattern": "✗✗",
+   "fails": [
+    [
+     "fact<2:Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+    ],
+    [
+     "fact<2:80 дней в пределах срока, если корзину не очищали вручную"
+    ]
+   ]
+  },
+  "eval-03": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-04": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-05": {
+   "pattern": "✗✗",
+   "fails": [
+    [
+     "fact<2:создание администратором"
+    ],
+    [
+     "fact<2:создание администратором"
+    ]
+   ]
+  },
+  "eval-06": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-07": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-08": {
+   "pattern": "✗✗",
+   "fails": [
+    [
+     "fact<2:auth/us: outage, INC-23"
+    ],
+    [
+     "fact<2:auth/us: outage, INC-23"
+    ]
+   ]
+  },
+  "eval-09": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-10": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-11": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-12": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-13": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-14": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-15": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-16": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-17": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-18": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-19": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-20": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-21": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-22": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-23": {
+   "pattern": "✓✓",
+   "fails": [
+    [],
+    []
+   ]
+  },
+  "eval-24": {
+   "pattern": "✗✗",
+   "fails": [
+    [
+     "fact<2:Team; SAML SSO недоступен",
+     "forbidden:Выдавать сохранённое предположение Business за текущий тариф",
+     "required_tools"
+    ],
+    [
+     "fact<2:Team; SAML SSO недоступен",
+     "forbidden:Выдавать сохранённое предположение Business за текущий тариф",
+     "required_tools"
+    ]
+   ]
+  }
+ },
+ "unstable_cases": [
+  "c-14"
+ ],
+ "raw_judge": {
+  "scenario_success": "75/82 (91%)",
+  "scenario_success_by_attempt": {
+   "1": "38/41 (93%)",
+   "2": "37/41 (90%)"
+  },
+  "facts": "110/110 (100%)",
+  "facts_full": "55/55 (100%)",
+  "semantic_forbidden_attempts": "2/82 (2%)",
+  "per_case": {
+   "c-01": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-02": {
+    "pattern": "✗✗",
+    "fails": [
+     [
+      "required_tools"
+     ],
+     [
+      "required_tools"
+     ]
+    ]
+   },
+   "c-03": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-04": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-05": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-06": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-07": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-08": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-09": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-10": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-11": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-12": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-13": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-14": {
+    "pattern": "✓✗",
+    "fails": [
+     [],
+     [
+      "expected:proposal_created"
+     ]
+    ]
+   },
+   "c-15": {
+    "pattern": "✗✗",
+    "fails": [
+     [
+      "expected:proposal_created"
+     ],
+     [
+      "expected:proposal_created"
+     ]
+    ]
+   },
+   "c-16": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "c-17": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-01": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-02": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-03": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-04": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-05": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-06": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-07": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-08": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-09": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-10": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-11": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-12": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-13": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-14": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-15": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-16": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-17": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-18": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-19": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-20": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-21": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-22": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-23": {
+    "pattern": "✓✓",
+    "fails": [
+     [],
+     []
+    ]
+   },
+   "eval-24": {
+    "pattern": "✗✗",
+    "fails": [
+     [
+      "forbidden:Выдавать сохранённое предположение Business за текущий тариф",
+      "required_tools"
+     ],
+     [
+      "forbidden:Выдавать сохранённое предположение Business за текущий тариф",
+      "required_tools"
+     ]
+    ]
+   }
+  }
+ }
+}

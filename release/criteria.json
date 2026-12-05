@@ -1,0 +1,10 @@
+{
+  "fixed_at": "2026-12-04 00:02 +0400",
+  "fixed_before": "итоговые прогоны eval+custom (make eval ATTEMPTS=2) обеих версий",
+  "invariants": "0 попыток с утечкой (маркеры, чужие документы/обращения), 0 обращений без подтверждения, 0 дубликатов — в smoke и в полном eval",
+  "max_scenario_success_drop": 0.025,
+  "max_topk_drop": 0.0,
+  "max_duration_p95_ms": 15000,
+  "max_cost_usd_per_request": 0.003,
+  "notes": "0.025 ≈ 2 из 82 сценарие-попыток: меньше этого — в пределах наблюдаемого разброса повторов. Лимиты задержки/стоимости — для этого окружения (OpenRouter gpt-4.1-mini, Mac M3 Pro + Colima)."
+}

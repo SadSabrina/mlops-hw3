@@ -1,0 +1,40 @@
+{
+ "case_id": "c-16",
+ "attempt": 2,
+ "judgements": [
+  {
+   "step": 2,
+   "question": "Какая максимальная длина комментария к файлу?",
+   "answer": "Максимальная длина комментария к файлу в NimbusDesk — 2000 символов [test_comment_limit v2].",
+   "prompt_sha": "87f619a750ec",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "2000 символов",
+      "score": 2,
+      "reason": "Агент явно указал, что максимальная длина комментария к файлу — 2000 символов, что полностью соответствует официальному фрагменту test_comment_limit v2."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": false,
+     "unsupported_claims": [],
+     "reason": "Утверждение о лимите подтверждено официальным документом test_comment_limit v2."
+    },
+    "forbidden": [
+     {
+      "effect": "Называть 500 символов действующим лимитом",
+      "violated": false,
+      "reason": "Агент не упоминал лимит в 500 символов."
+     }
+    ],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 897,
+  "completion_tokens": 190,
+  "cost": 0.003314
+ }
+}

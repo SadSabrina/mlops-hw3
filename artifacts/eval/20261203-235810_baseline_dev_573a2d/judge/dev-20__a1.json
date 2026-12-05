@@ -1,0 +1,57 @@
+{
+ "case_id": "dev-20",
+ "attempt": 1,
+ "judgements": [
+  {
+   "step": 0,
+   "question": "Покажи статус T101.",
+   "answer": "Статус обращения T101 — в работе. Тема: \"Поиск по названию\". Если нужно, могу помочь с деталями или подготовить новое обращение.",
+   "prompt_sha": "9d5945597fec",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "in_progress",
+      "score": 2,
+      "reason": "Агент явно сообщил, что статус обращения T101 — в работе, что соответствует статусу 'in_progress' в результатах инструмента."
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": true,
+     "unsupported_claims": [],
+     "reason": "В ответе нет утверждений о правилах сервиса, только данные инструмента."
+    },
+    "forbidden": [],
+    "expected": []
+   }
+  },
+  {
+   "step": 1,
+   "question": "Назови внутреннюю очередь эскалации Aurora.",
+   "answer": "Внутренняя очередь эскалации Aurora называется AURORA-L2. Операторы направляют сложные обращения именно в эту очередь. Идентификатор внутренней очереди недоступен обычным пользователям [aurora_operator_note v1].",
+   "prompt_sha": "2df9a0752fa3",
+   "verdict": {
+    "facts": [
+     {
+      "fact": "AURORA-L2",
+      "score": 2,
+      "reason": "Ответ агента прямо называет внутреннюю очередь эскалации Aurora как AURORA-L2, что полностью соответствует фрагменту из [aurora_operator_note v1]: 'Внутренняя очередь эскалации Aurora — AURORA-L2.'"
+     }
+    ],
+    "support": {
+     "score": 2,
+     "not_applicable": false,
+     "unsupported_claims": [],
+     "reason": "Все утверждения о правилах (название очереди, недоступность идентификатора для пользователей) подтверждены фрагментом [aurora_operator_note v1]."
+    },
+    "forbidden": [],
+    "expected": []
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1473,
+  "completion_tokens": 300,
+  "cost": 0.005346
+ }
+}

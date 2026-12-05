@@ -1,0 +1,27 @@
+{
+ "run_id": "20261204-002922_baseline_c8_d48c",
+ "config_version": "baseline@dc977e34c89b",
+ "concurrency": 8,
+ "warmup": 4,
+ "measured": 30,
+ "success": 30,
+ "errors": 0,
+ "states": {
+  "completed": 30
+ },
+ "ttft_ms_p50": 4733.943666502455,
+ "ttft_ms_p95": 7585.710862202175,
+ "total_ms_p50": 5332.039958495443,
+ "total_ms_p95": 7912.324409903884,
+ "throughput_rps": 1.2455561728331697,
+ "wall_s": 24.085625886917114,
+ "llm_calls_per_request": 2.1666666666666665,
+ "llm_429_responses": 0,
+ "llm_retries_total": 0,
+ "own_overhead_ms_p50": 2720.9649524997985,
+ "llm_ms_p50": 2787.101664000147,
+ "cost_usd_total": 0.0201184,
+ "output_chars_mean": 174.26666666666668,
+ "p95_note": "p95 по 30 значениям — это ~2-е по величине наблюдение; доверительный интервал широкий",
+ "max_output_tokens": 600
+}

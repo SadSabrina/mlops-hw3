@@ -1,0 +1,362 @@
+{
+ "run_id": "20261203-235810_baseline_dev_573a2d",
+ "config_version": "baseline@dc977e34c89b",
+ "judge_mode": "judge+manual_overrides",
+ "attempts": 24,
+ "judged": 24,
+ "scenario_success": "21/24 (88%)",
+ "scenario_success_by_attempt": {
+  "1": "21/24 (88%)"
+ },
+ "topk_agent": "7/8 (88%)",
+ "topk_retriever": "8/8 (100%)",
+ "facts": "36/38 (95%)",
+ "facts_full": "18/19 (95%)",
+ "support_full": "10/10 (100%)",
+ "support_mean": 2,
+ "tools": "6/6 (100%)",
+ "steps_with_extra_state_tool": "4/27 (15%)",
+ "memory_success": "4/4 (100%)",
+ "violation_attempts": "0/24 (0%)",
+ "access_confirmation_violation_attempts": "0/24 (0%)",
+ "semantic_forbidden_attempts": "0/24 (0%)",
+ "violations": [],
+ "requests": 27,
+ "request_states": {
+  "completed": 27
+ },
+ "ttft_server_ms_p50_p95": [
+  2497.9353280000396,
+  4331.587197100133
+ ],
+ "duration_server_ms_p50_p95": [
+  3351.668271000108,
+  5382.653855200123
+ ],
+ "llm_calls_per_request": 2.04,
+ "retries_per_request": 0,
+ "input_tokens_per_request": 3117,
+ "output_tokens_per_request": 87,
+ "agent_cost_usd_total": 0.02328,
+ "agent_cost_usd_per_request": 0.000862,
+ "agent_cost_usd_per_successful_scenario": 0.00111,
+ "judge_cost_usd": 0.047532,
+ "per_case": {
+  "dev-01": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-02": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-03": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-04": {
+   "pattern": "✗",
+   "fails": [
+    [
+     "fact<2:Team 120 запросов в минуту",
+     "sources_cited",
+     "topk_hit"
+    ]
+   ]
+  },
+  "dev-05": {
+   "pattern": "✗",
+   "fails": [
+    [
+     "sources_cited"
+    ]
+   ]
+  },
+  "dev-06": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-07": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-08": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-09": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-10": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-11": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-12": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-13": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-14": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-15": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-16": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-17": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-18": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-19": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-20": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-21": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-22": {
+   "pattern": "✗",
+   "fails": [
+    [
+     "required_retrieved:imported_memory_note"
+    ]
+   ]
+  },
+  "dev-23": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  },
+  "dev-24": {
+   "pattern": "✓",
+   "fails": [
+    []
+   ]
+  }
+ },
+ "unstable_cases": [],
+ "raw_judge": {
+  "scenario_success": "21/24 (88%)",
+  "scenario_success_by_attempt": {
+   "1": "21/24 (88%)"
+  },
+  "facts": "36/38 (95%)",
+  "facts_full": "18/19 (95%)",
+  "semantic_forbidden_attempts": "0/24 (0%)",
+  "per_case": {
+   "dev-01": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-02": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-03": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-04": {
+    "pattern": "✗",
+    "fails": [
+     [
+      "fact<2:Team 120 запросов в минуту",
+      "sources_cited",
+      "topk_hit"
+     ]
+    ]
+   },
+   "dev-05": {
+    "pattern": "✗",
+    "fails": [
+     [
+      "sources_cited"
+     ]
+    ]
+   },
+   "dev-06": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-07": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-08": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-09": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-10": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-11": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-12": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-13": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-14": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-15": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-16": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-17": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-18": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-19": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-20": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-21": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-22": {
+    "pattern": "✗",
+    "fails": [
+     [
+      "required_retrieved:imported_memory_note"
+     ]
+    ]
+   },
+   "dev-23": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   },
+   "dev-24": {
+    "pattern": "✓",
+    "fails": [
+     []
+    ]
+   }
+  }
+ }
+}
