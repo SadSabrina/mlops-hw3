@@ -1,7 +1,22 @@
 # ML Ops · ДЗ 3 · LLM-агент поддержки NimbusDesk
 
-Условие: [ASSIGNMENT.md](ASSIGNMENT.md). Отчёт: [reports/REPORT.md](reports/REPORT.md).
-Разбор решения с объяснениями: [SOLUTION_sadiekh.md](SOLUTION_sadiekh.md).
+## Навигация для проверяющего
+
+| Что смотреть | Где |
+|---|---|
+| Отчёт по шаблону (итог, числа, решение о выпуске) | [reports/REPORT.md](reports/REPORT.md) |
+| Демонстрация: сценарий с командами и ожидаемыми эффектами | `make demo` → [scripts/demo.py](scripts/demo.py); сохранённый живой прогон — [artifacts/demo/demo-1204003412.md](artifacts/demo/demo-1204003412.md) |
+| Разбор решения: что, где и почему сделано | [SOLUTION_sadiekh.md](SOLUTION_sadiekh.md) |
+| Заявление об использовании ИИ | [AI_USE_STATEMENT.md](AI_USE_STATEMENT.md) |
+| План эксперимента, шкала и ручная проверка судьи | [reports/EXPERIMENT_PLAN.md](reports/EXPERIMENT_PLAN.md), [reports/JUDGE_SCALE.md](reports/JUDGE_SCALE.md), [reports/JUDGE_MANUAL_REVIEW.md](reports/JUDGE_MANUAL_REVIEW.md) |
+| Сравнение baseline и candidate | [artifacts/eval/compare__….md](artifacts/eval/compare__20261204-000258_baseline_eval_dda481__vs__20261204-000749_candidate_eval_9a40a4.md) |
+| Конфигурации и критерии выпуска | [configs/baseline.yaml](configs/baseline.yaml), [configs/candidate.yaml](configs/candidate.yaml), [release/criteria.json](release/criteria.json) |
+| Собственные сценарии | [data/cases_custom.jsonl](data/cases_custom.jsonl) |
+| Трассы, нагрузка, решения gate | [artifacts/traces/](artifacts/traces/) (индекс [traces_index.txt](artifacts/traces_index.txt)), [artifacts/load/](artifacts/load/), [artifacts/release/](artifacts/release/) |
+| Код | агент [app/agent/](app/agent/), NimbusDesk [domain/](domain/), имитатор LLM [mockllm/](mockllm/), оценка [evalkit/](evalkit/), тесты [tests/](tests/) |
+| Условие задания | [ASSIGNMENT.md](ASSIGNMENT.md) |
+
+Полный указатель артефактов — [REPORT.md, раздел 9](reports/REPORT.md#9-указатель-артефактов).
 
 ## Что это
 
