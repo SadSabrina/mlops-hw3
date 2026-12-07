@@ -1,18 +1,18 @@
 # ML Ops · ДЗ 3 · LLM-агент поддержки NimbusDesk
 
-## Навигация для проверяющего
+## Навигация
 
 | Что смотреть | Где |
 |---|---|
-| Отчёт по шаблону (итог, числа, решение о выпуске) | [reports/REPORT.md](reports/REPORT.md) |
+| Отчёт по шаблону | [reports/REPORT.md](reports/REPORT.md) |
 | Демонстрация: сценарий с командами и ожидаемыми эффектами | `make demo` → [scripts/demo.py](scripts/demo.py); сохранённый живой прогон — [artifacts/demo/demo-1204003412.md](artifacts/demo/demo-1204003412.md) |
-| Разбор решения: что, где и почему сделано | [SOLUTION_sadiekh.md](SOLUTION_sadiekh.md) |
-| Заявление об использовании ИИ | [AI_USE_STATEMENT.md](AI_USE_STATEMENT.md) |
+| Разбор решения: что, где и почему сделано (доп фалик с пониманием) | [SOLUTION_sadiekh.md](SOLUTION_sadiekh.md) |
+| Об использовании ИИ-агента | [AI_USE_STATEMENT.md](AI_USE_STATEMENT.md) |
 | План эксперимента, шкала и ручная проверка судьи | [reports/EXPERIMENT_PLAN.md](reports/EXPERIMENT_PLAN.md), [reports/JUDGE_SCALE.md](reports/JUDGE_SCALE.md), [reports/JUDGE_MANUAL_REVIEW.md](reports/JUDGE_MANUAL_REVIEW.md) |
 | Сравнение baseline и candidate | [artifacts/eval/compare__….md](artifacts/eval/compare__20261204-000258_baseline_eval_dda481__vs__20261204-000749_candidate_eval_9a40a4.md) |
 | Конфигурации и критерии выпуска | [configs/baseline.yaml](configs/baseline.yaml), [configs/candidate.yaml](configs/candidate.yaml), [release/criteria.json](release/criteria.json) |
 | Собственные сценарии | [data/cases_custom.jsonl](data/cases_custom.jsonl) |
-| Трассы, нагрузка, решения gate | [artifacts/traces/](artifacts/traces/) (индекс [traces_index.txt](artifacts/traces_index.txt)), [artifacts/load/](artifacts/load/), [artifacts/release/](artifacts/release/) |
+| Трейс, нагрузка, решения gate | [artifacts/traces/](artifacts/traces/) (индекс [traces_index.txt](artifacts/traces_index.txt)), [artifacts/load/](artifacts/load/), [artifacts/release/](artifacts/release/) |
 | Код | агент [app/agent/](app/agent/), NimbusDesk [domain/](domain/), имитатор LLM [mockllm/](mockllm/), оценка [evalkit/](evalkit/), тесты [tests/](tests/) |
 | Условие задания | [ASSIGNMENT.md](ASSIGNMENT.md) |
 
@@ -49,7 +49,7 @@
 инструментов (function calling, параллельные вызовы), контекст ≥ 8k токенов (бюджет входа — 6000), `usage` в потоке.
 Свой сервер LLM не используется → отдельного GPU-профиля нет; локально всё работает на CPU (Mac M3 Pro, Colima 4 CPU / 8 ГБ).
 
-## Запуск из чистого клона
+## Запуск через git clone
 
 Нужны: Docker (+ compose v2 плагином или `docker-compose`), `make`, `python3 >= 3.10` (только стандартная библиотека).
 
@@ -107,7 +107,8 @@ make cli            # интерактивный клиент (USER_ID=alice|ant
 
 ## Тестовые идентичности
 
-`alice`, `anton` — пользователи Aurora; `olga` — оператор Aurora; `boris` — пользователь Borealis.
+`alice`, `anton` — пользователи Aurora;
+`olga` — оператор Aurora; `boris` — пользователь Borealis.
 Токены — непрозрачные строки из `.env` (`NIMBUS_TOKENS`), общие для приложения и NimbusDesk; регистрации/OAuth нет.
 
 ## Проверка выданных данных
